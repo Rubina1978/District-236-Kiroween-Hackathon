@@ -299,8 +299,15 @@ async def main():
         for sprite in current_map.get_sprites():
             camera_group.add(sprite)
 
-        for sprite in tile_map.get_sprites():
-            camera_group.ground_sprites.add(sprite)
+        # Ground: only the tiles near the edge (the coloured fade) are drawn.
+        # Everywhere else the repeating floor pattern already shows the same
+        # grass, and drawing all ~37,000 tiles every frame would slow the game
+        # down (especially on the website).
+        edge_tiles_only = [
+            [tile if tile != 0 and tile.is_edge_area else 0 for tile in row]
+            for row in tile_map.grid
+        ]
+        camera_group.add_ground_grid(edge_tiles_only)
 
         for row in tile_map.grid:
             for obj in row:

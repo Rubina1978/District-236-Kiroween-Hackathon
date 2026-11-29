@@ -20,6 +20,7 @@ def _scaled_image(path, times):
         _scaled_images[key] = image
     return _scaled_images[key]
 
+
 class EnvrionmentObject(pygame.sprite.Sprite):
     """A piece of the environment (tree, rock, bush, box) drawn on the map.
 

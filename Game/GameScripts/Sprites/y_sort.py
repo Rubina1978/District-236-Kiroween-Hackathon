@@ -1,5 +1,5 @@
 import pygame
-from settings import SCREEN_HEIGHT, SCREEN_WIDTH
+from settings import SCREEN_HEIGHT, SCREEN_WIDTH, OUTSIDE_FOG, FOG_FADE_PIXELS
 from GameScripts.camera import Camera
 from GameScripts.Sprites.floor_pattern import build_floor_pattern
 from GameScripts.Enemies.pooling_system import PoolingSystem
@@ -30,6 +30,12 @@ class YSortCameraGroup(pygame.sprite.Group):
         self.ground_grid_rows = 0
         self.ground_grid_cols = 0
 
+        # Fog over everything outside the map. The see-through layer is made
+        # once here and reused every frame.
+        self.fog = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
+        # The four corners of the map in world pixels, set in add_ground_grid().
+        self.map_corners = None
+
         # Built once here, not every frame. Drawn behind the real ground so
         # the area past the edge of the map still looks like forest.
         self.floor = build_floor_pattern()
@@ -51,6 +57,40 @@ class YSortCameraGroup(pygame.sprite.Group):
 
         self.ground_grid_rows = len(grid)
         self.ground_grid_cols = len(grid[0])
+
+        # The map is a diamond. Its four corner tiles give its four points:
+        # top, right, bottom and left. The fog is drawn everywhere outside it.
+        top_tile = grid[0][0]
+        right_tile = grid[0][-1]
+        bottom_tile = grid[-1][-1]
+        left_tile = grid[-1][0]
+        self.map_corners = [
+            top_tile.rect.midtop,
+            right_tile.rect.midright,
+            bottom_tile.rect.midbottom,
+            left_tile.rect.midleft,
+        ]
+
+        # A soft fog edge: thin bands just inside the map's edge, each one a
+        # little further in and a little clearer. Together they make the fog
+        # fade from full strength at the edge to clear FOG_FADE_PIXELS inside.
+        steps = 8
+        band_width = FOG_FADE_PIXELS / steps
+        self.fog_band_width = int(band_width) + 2   # +2 so the bands overlap: no gaps
+        red, green, blue, strength = OUTSIDE_FOG
+        center_x = sum(x for x, y in self.map_corners) / 4
+        center_y = sum(y for x, y in self.map_corners) / 4
+        self.fog_rings = []
+        for step in range(steps):
+            inset = band_width * (step + 0.5)               # pixels moved inwards
+            ring_strength = int(strength * (1 - (step + 0.5) / steps))
+            points = []
+            for x, y in self.map_corners:
+                # Move the corner towards the middle of the map by `inset` pixels.
+                to_center = pygame.Vector2(center_x - x, center_y - y)
+                to_center.scale_to_length(inset)
+                points.append((x + to_center.x, y + to_center.y))
+            self.fog_rings.append(((red, green, blue, ring_strength), points))
 
         for row_index, row in enumerate(grid):
 
@@ -215,12 +255,36 @@ class YSortCameraGroup(pygame.sprite.Group):
                 sprite.image,
                 offset_rect
             )
-        
+
+        # 4. Dark fog outside the map, so players can see where the field ends.
+        self.draw_outside_fog()
+
         self.lighting.draw(
             self.display_surface,
             player,
             self.camera
         )
+
+    def draw_outside_fog(self):
+        """Darken everything outside the map's diamond (the dark woods)."""
+        if self.map_corners is None:
+            return
+
+        # World positions -> screen positions: subtract how far the camera has moved.
+        def on_screen(points):
+            return [(x - self.camera.offset.x, y - self.camera.offset.y) for x, y in points]
+
+        # 1. Cover the whole layer with fog.
+        self.fog.fill(OUTSIDE_FOG)
+        # 2. Cut a clear hole in the shape of the map. Drawing on this layer
+        #    REPLACES its pixels (it does not mix), so strength 0 means "clear".
+        pygame.draw.polygon(self.fog, (0, 0, 0, 0), on_screen(self.map_corners))
+        # 3. Draw the thin fade bands along the inside of the edge. width=...
+        #    draws only the outline, which is much faster than filling.
+        for colour, points in self.fog_rings:
+            pygame.draw.polygon(self.fog, colour, on_screen(points), self.fog_band_width)
+
+        self.display_surface.blit(self.fog, (0, 0))
 
     def get_camera(self):
         return self.camera

@@ -29,11 +29,14 @@ def load_best_score():
         # js only exists in the browser, so it is imported here, not at the top.
         import js
         saved = js.localStorage.getItem(BEST_SCORE_KEY)
-        if saved is None:
+        # When nothing is saved yet the browser returns "null". Depending on the
+        # Pyodide version that arrives as None or as a special JsNull object, so
+        # check for real text instead of checking for None.
+        if not isinstance(saved, str):
             return 0
         try:
             return int(saved)
-        except ValueError:
+        except (ValueError, TypeError):
             return 0
 
     # On the computer: the first time anyone plays, the file does not exist yet.

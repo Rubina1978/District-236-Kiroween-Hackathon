@@ -36,6 +36,8 @@ TILE_SIZE = 120
 # look like forest floor and not like a black hole.
 BG_COLOR = (55, 90, 32)
 
+
+
 # How big to draw each type of map sprite. The number is a multiplier:
 # 2 = double size, 3 = triple, 4 = quadruple. To scale just one object type,
 # change only its number here. Any type not listed uses ENV_DEFAULT_SCALE.
@@ -118,3 +120,20 @@ PLAYER_SCALE = 1.5
 BOTTLE_IMAGE = "Assets/Artwork/Environment/Objects/Bottle/AntWhiskey.png"
 # Seconds the chest-opening moment lasts before the Victory screen appears.
 BOTTLE_REVEAL_SECONDS = 2.5
+
+# Colour added to the grass at the edge of the map, so players can see where
+# the field ends. (0, 0, 0) = no change. Higher numbers = more of that colour.
+EDGE_OF_MAP = (110, 40, 30)
+
+# How many rows of tiles the edge colour fades over, from full colour at
+# the wall to plain grass. Bigger = wider, softer fade (and a few more tiles
+# to draw). 1 = just a sharp stripe.
+EDGE_FADE_TILES = 4
+
+# Fog over everything outside the map (the dark woods), so players can see
+# where the field ends. (red, green, blue, strength): strength 0 = no fog,
+# 255 = solid colour. A little blue makes it look cold and spooky.
+OUTSIDE_FOG = (8, 10, 22, 200)
+# How many pixels the fog takes to fade from full strength (at the map's
+# edge) to clear (inside the map). 0 = sharp edge. Bigger = softer.
+FOG_FADE_PIXELS = 90
