@@ -311,7 +311,15 @@ async def main():
         for row in current_map.grid:
             for obj in row:
                 if obj != 0 and obj.get_type() == "box":
-                    boxes.append(obj)
+                    is_chest = obj.artwork != obj.type
+                    touches_wall = False
+                    for wall in boundaries:
+                        if obj.rect.colliderect(wall.rect):
+                            touches_wall = True
+                    if touches_wall and not is_chest:
+                        obj.kill()
+                    else:
+                        boxes.append(obj)
         
         player.score = 0
 
