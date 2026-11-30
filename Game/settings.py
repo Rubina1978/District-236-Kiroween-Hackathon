@@ -137,3 +137,6 @@ OUTSIDE_FOG = (8, 10, 22, 200)
 # How many pixels the fog takes to fade from full strength (at the map's
 # edge) to clear (inside the map). 0 = sharp edge. Bigger = softer.
 FOG_FADE_PIXELS = 90
+
+# the smallest distance , in pixels, between the ant's start and the chest.
+CHEST_MIN_DISTANCE = 1500
