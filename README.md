@@ -6,9 +6,10 @@ is a legendary bottle of **Ant Whiskey**. Find it and survive.
 
 **Play it in your browser:** https://rubina1978.github.io/District-236-Kiroween-Hackathon/
 
-![Main menu](DylanFiles/Documentation/menu.png)
-![Gameplay](DylanFiles/Documentation/gameplay.png)
-![Game lost](DylanFiles/Documentation/game-lost.png)
+Main menu ![Main menu](docs/Documentation/menu.png) 
+Gameplay ![Gameplay](docs/Documentation/gameplay.png) 
+Game Lost ![Game lost](docs\Documentation\game-lost.png) 
+Victory ![Victory](docs/Documentation/victory.png)
 
 
 ---
@@ -121,17 +122,17 @@ uses the virtual environments directly, so nothing needs to be activated first.
 
 **Test the game on the computer**
 ```powershell
-cd "C:\Users\rubes\OneDrive\Desktop\my coding projects\Kota256-Kiroween Hackathon\Game"
-..\.venv\Scripts\python.exe main.py
+cd "C:/Users/rubes/OneDrive/Desktop/my coding projects/Kota256-Kiroween Hackathon/Game"
+../.venv/Scripts/python.exe main.py
 ```
 
 **Test the website version in the browser**
 ```powershell
-cd "C:\Users\rubes\OneDrive\Desktop\my coding projects\Kota256-Kiroween Hackathon\Game"
+cd "C:/Users/rubes/OneDrive/Desktop/my coding projects/Kota256-Kiroween Hackathon/Game"
 Move-Item best_score.json .. -Force        # keep your own best score out of the build
-& "..\.venv-web\Scripts\pygodide.exe" build . --canvas-width 1280 --canvas-height 720 --canvas-fit
-Move-Item ..\best_score.json . -Force      # put it back
-& "..\.venv-web\Scripts\pygodide.exe" serve .
+& "../.venv-web/Scripts/pygodide.exe" build . --canvas-width 1280 --canvas-height 720 --canvas-fit
+Move-Item ../best_score.json . -Force      # put it back
+& "../.venv-web/Scripts/pygodide.exe" serve .
 ```
 - Open the address it prints (for example `http://localhost:8000`) in a **new** browser window,
   or press **Ctrl+F5**, so the browser loads the new build.
@@ -146,7 +147,7 @@ There is nothing to deactivate, because each command names its own Python.
 
 **Publish (commit and push)**
 ```powershell
-cd "C:\Users\rubes\OneDrive\Desktop\my coding projects\Kota256-Kiroween Hackathon"
+cd "C:/Users/rubes/OneDrive/Desktop/my coding projects/Kota256-Kiroween Hackathon"
 git status
 git add <the files you changed> Game/build
 git commit -m "Describe the change"
