@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Remind to test on the computer",
+      "trigger": "PostFileSave",
+      "description": "When a game file in Game/ is saved, remind how to test the desktop game with main.py.",
+      "matcher": "Game[\\\\/].*\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "A game source file in Game/ was just saved. Remind the user to test the change on the computer first (it is the quickest check), with these two lines in PowerShell:\ncd \"C:\\Users\\rubes\\OneDrive\\Desktop\\my coding projects\\Kota256-Kiroween Hackathon\\Game\"\n..\\.venv\\Scripts\\python.exe main.py\nIf a local website test server is still running in that terminal, they must stop it first with Ctrl+C. Do not run the game yourself; ask the user to run it and report what they see."
+      }
+    }
+  ]
+}

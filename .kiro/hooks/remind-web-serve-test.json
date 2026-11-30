@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Remind to test the website version locally",
+      "trigger": "PostFileSave",
+      "description": "When a game file in Game/ is saved, remind how to test the rebuilt website version in the browser with pygodide serve.",
+      "matcher": "Game[\\\\/].*\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "A game source file in Game/ was just saved. After the user has rebuilt the website version, remind them to test it in the browser before pushing, with these two lines in PowerShell:\ncd \"C:\\Users\\rubes\\OneDrive\\Desktop\\my coding projects\\Kota256-Kiroween Hackathon\\Game\"\n& \"..\\.venv-web\\Scripts\\pygodide.exe\" serve .\nThen: open the address it prints in a NEW browser window (or press Ctrl+F5), click the game once so sound can play, and press Ctrl+C in the terminal to stop the server when done. To go back to testing on the computer, stop the server with Ctrl+C and run ..\\.venv\\Scripts\\python.exe main.py from the Game folder. Do not start the server yourself (it never exits); ask the user to run it."
+      }
+    }
+  ]
+}

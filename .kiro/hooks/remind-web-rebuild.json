@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Remind to rebuild the web version",
+      "trigger": "PostFileSave",
+      "description": "When a game file in Game/ is saved, remind to rebuild the website version (pygodide) before pushing, so the website does not play an old build.",
+      "matcher": "Game[\\\\/].*\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "A game source file in Game/ was just saved. The website version in Game/build/ is now out of date. Before the user commits and pushes, remind them to rebuild it from the Game folder with: & \"C:\\Users\\rubes\\OneDrive\\Desktop\\my coding projects\\Kota256-Kiroween Hackathon\\.venv-web\\Scripts\\pygodide.exe\" build . --canvas-width 1280 --canvas-height 720 --canvas-fit  (and to move Game/best_score.json out of the Game folder first), then to include Game/build in the commit."
+      }
+    }
+  ]
+}
