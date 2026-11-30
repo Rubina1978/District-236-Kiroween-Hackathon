@@ -1,7 +1,7 @@
 from .environment_obj import EnvrionmentObject
 from ..EndGame.Alcohol_Bottle import Alcohol
 from GameScripts.animator_controller import animator_interface
-from settings import TILE_SIZE, CHEST_MIN_DISTANCE, SCREEN_WIDTH, SCREEN_HEIGHT
+from settings import TILE_SIZE, CHEST_MIN_DISTANCE, START_X, START_Y
 import random, math
 
 
@@ -21,8 +21,9 @@ def build_environment(rows=18 *4, cols=31 * 4):
 
     # for generating the alcohol bottle with co-ordinates
    
-    start_x = SCREEN_WIDTH / 2
-    start_y = SCREEN_HEIGHT
+    # Where the ant starts (the middle of the map, from settings.py).
+    start_x = START_X
+    start_y = START_Y
 
     for attempt in range(1000):
         r = random.randint(3, rows - 4)
@@ -32,7 +33,7 @@ def build_environment(rows=18 *4, cols=31 * 4):
         ant_distance = math.hypot(x - start_x, y - start_y)
         if ant_distance >= CHEST_MIN_DISTANCE:
             break
-        
+
     environment_map[r][c] = generate_chest(x, y)
 
     return environment_map

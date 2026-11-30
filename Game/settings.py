@@ -19,6 +19,12 @@ else:
     GROUND_ROWS, GROUND_COLS = 144, 256     # about 36,900 ground tiles
     OBJECT_ROWS, OBJECT_COLS = 72, 124
 
+# Where the ant starts: the middle of the map, in world pixels, so the chest
+# can be in any direction. (Grid cell -> pixels: x = (col - row) * 60,
+# y = (col + row) * 30, the same as in environment_map.py.)
+START_X = (OBJECT_COLS // 2 - OBJECT_ROWS // 2) * 60
+START_Y = (OBJECT_COLS // 2 + OBJECT_ROWS // 2) * 30
+
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 FPS = 60
@@ -139,4 +145,7 @@ OUTSIDE_FOG = (8, 10, 22, 200)
 FOG_FADE_PIXELS = 90
 
 # the smallest distance , in pixels, between the ant's start and the chest.
-CHEST_MIN_DISTANCE = 1500
+# The website map is smaller, so it needs a smaller number: with 1400 about a
+# quarter of the website map can hold the chest, in every direction from the
+# start. Too big a number leaves only the far corners, which is easy to guess.
+CHEST_MIN_DISTANCE = 1400 if RUNNING_ON_WEB else 2500

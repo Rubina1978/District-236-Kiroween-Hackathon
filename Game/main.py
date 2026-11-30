@@ -15,7 +15,7 @@ from GameScripts.UI.screens import (
     make_game_over_screen, make_victory_screen,
 )
 from GameScripts.score import Score, load_best_score, save_best_score
-from settings import SCREEN_WIDTH, SCREEN_HEIGHT, FPS, BG_COLOR, GAME_TITLE, RUNNING_ON_WEB
+from settings import SCREEN_WIDTH, SCREEN_HEIGHT, FPS, BG_COLOR, GAME_TITLE, RUNNING_ON_WEB, START_X, START_Y
 import random
 import asyncio
 
@@ -91,7 +91,8 @@ async def main():
     pygame.display.set_caption(GAME_TITLE)
 
     # Start the player in the middle of the screen.
-    player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height())
+    # The ant starts in the middle of the map (see START_X / START_Y in settings.py).
+    player_pos = pygame.Vector2(START_X, START_Y)
 
     # Load Player & set position.
     # Player loads all of its animation frames once when it is created.
