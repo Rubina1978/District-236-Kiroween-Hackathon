@@ -64,6 +64,20 @@ Victory ![Victory](docs/Documentation/victory.png)
 
 ---
 
+## Future Features
+
+- django based storage and leaderboard 
+- sign in mechanism
+- PostgreSQL to hold leaderboard
+- Ghost helper for player to give a clue about the direction the bottle is at
+- in-game mini-games with additional points or bonuses
+- introduce different bugs alongside spiders
+- introduce more loot objects some positive
+- more rounds with different environment and tasks
+- alternative characters to an Ant hero
+- equipment collection to improve Ant's stats
+- key finding to unlock the chest
+
 ## Run it on your computer
 
 You need **Python 3.13**.
