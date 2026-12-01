@@ -149,3 +149,8 @@ FOG_FADE_PIXELS = 90
 # separately for rows and columns, so the chest can be in ANY direction.
 # 0.6 allows about half of the map. Bigger = further away and harder to find.
 CHEST_OUTER_FRACTION = 0.6
+
+# How close (pixels, centre to centre) a spider must be to bite. At 30 the
+# spider's picture already covers the ant, so it can bite even while both run.
+# Smaller = easier (spiders must get right on top of the ant).
+SPIDER_BITE_DISTANCE = 30

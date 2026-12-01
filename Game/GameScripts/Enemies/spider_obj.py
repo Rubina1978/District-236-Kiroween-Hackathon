@@ -1,5 +1,5 @@
 import pygame
-from settings import SPIDER_PERSONAL_SPACE, SPIDER_SPEED_MIN, SPIDER_SPEED_MAX
+from settings import SPIDER_PERSONAL_SPACE, SPIDER_SPEED_MIN, SPIDER_SPEED_MAX, SPIDER_BITE_DISTANCE
 from GameScripts.sprite_cache import load as load_sprite
 import random
 import math
@@ -136,6 +136,11 @@ class Spider(pygame.sprite.Sprite):
             )
 
             new_moving = True
+
+            # Close enough to bite even while both are running: at this distance
+            # the spider's picture already covers the ant on screen.
+            if distance <= SPIDER_BITE_DISTANCE:
+                self.attack_player(player=player)
 
         else:
             new_moving = False
