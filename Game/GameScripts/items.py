@@ -1,4 +1,3 @@
-import pygame
 import random
 
 
@@ -25,6 +24,5 @@ class Items:
     def box_opened(self, player):
         self.reward = random.choice(self.random_choices)
         self.box_reward(player, self.reward)
-        print(f"Reward: {self.reward}, lives: {player.lifeline.lives}")
     
     

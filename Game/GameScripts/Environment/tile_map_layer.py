@@ -1,6 +1,6 @@
 from .environment_obj import EnvrionmentObject
-from settings import TILE_SIZE, EDGE_OF_MAP, EDGE_FADE_TILES
-import random, math
+from settings import EDGE_OF_MAP, EDGE_FADE_TILES
+import random
 import pygame
 
 

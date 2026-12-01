@@ -15,12 +15,12 @@ TITLE_Y = 48
 STORY_TOP = 98
 STORY_WIDTH = 900
 STORY_LINE_HEIGHT = 30
-MIDDLE_CENTER_Y = 390          # the ant, the buttons and the spider line up here
+MIDDLE_CENTER_Y = 360          # the ant, the buttons and the spider line up here
 ANT_CENTER_X = 210
 SPIDER_CENTER_X = SCREEN_WIDTH - 210
 BUTTON_SIZE = (260, 56)
 BUTTON_GAP = 18
-PANEL_RECT = pygame.Rect(140, 560, 1000, 140)
+PANEL_RECT = pygame.Rect(140, 545, 1000, 165)
 
 # After a key press the characters stay "excited" for this many seconds, so
 # keyboard players see the reaction too (mouse players use the real hover).
@@ -97,6 +97,7 @@ class MainMenu:
             "WASD / Arrow Keys - Move",
             "Left mouse click - Shoot",
             "Walk into loot boxes to open them",
+            "ESC - Pause the game",
         ]
         for index, line in enumerate(controls):
             self._add_text(text_font, line, TEXT_COLOR, left_x, PANEL_RECT.top + 46 + index * 28)

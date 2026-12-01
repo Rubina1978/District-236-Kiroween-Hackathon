@@ -1,7 +1,6 @@
 from .environment_obj import EnvrionmentObject
-from ..EndGame.Alcohol_Bottle import Alcohol
 from GameScripts.animator_controller import animator_interface
-from settings import TILE_SIZE, CHEST_MIN_DISTANCE, START_X, START_Y
+from settings import CHEST_MIN_DISTANCE, START_X, START_Y
 import random, math
 
 

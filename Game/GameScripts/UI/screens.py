@@ -1,5 +1,5 @@
 import pygame
-from settings import SCREEN_WIDTH, SCREEN_HEIGHT, INVULNERABLE_MS, BOTTLE_NAME, BOTTLE_IMAGE
+from settings import SCREEN_WIDTH, INVULNERABLE_MS, BOTTLE_NAME, BOTTLE_IMAGE
 from .menu_style import (
     TEXT_COLOR, HEADING_COLOR,
     make_background, make_panel, render_text, Button, ButtonGroup,
@@ -112,7 +112,7 @@ def make_help_screen():
         "Walk into a loot box to open it",
         "",
         "Good to know:",
-        "Loot boxes can give ammo (+10) or an extra life (up to 5).",
+        "Loot boxes can give ammo (+10), an extra life (up to 5), a score multiplier (x2, x4, x8)",
         f"After a spider bites you, you are protected for {INVULNERABLE_MS / 1000:g} seconds.",
         "",
         "Objective:",

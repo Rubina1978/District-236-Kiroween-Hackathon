@@ -97,7 +97,6 @@ async def main():
     # Load Player & set position.
     # Player loads all of its animation frames once when it is created.
     player = Player(animator=animator_interface(type="player"), pos=player_pos)
-    print("Starting ammo:", player.ammo)
 
     # Load UI icons
     heart_icon = pygame.image.load(
@@ -451,7 +450,6 @@ async def main():
             score.reset_points()
             game_over_screen.set_backdrop(screen)
             state_manager.change_to(GameState.GAME_OVER)
-            print("You died... Game Over")
         
         multiplier = player.multiplier
 
@@ -596,9 +594,6 @@ async def main():
         # updates the camera, and bullets need the camera offset to be drawn in the
         # right place on screen.
         shooting.update(dt)
-        camera_group.get_camera().offset
-        player_pos - camera_group.get_camera().offset
-        player_pos.normalize()
         for bullet in shooting.bullets:
             bullet.draw(screen, camera_group.get_camera().offset)
 

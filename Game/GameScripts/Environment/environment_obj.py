@@ -1,6 +1,4 @@
 import pygame
-import random
-from settings import ENV_SPRITE_SCALES, ENV_DEFAULT_SCALE
 from GameScripts.items import Items
 from GameScripts.sprite_cache import load as load_sprite
 

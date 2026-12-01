@@ -1,4 +1,3 @@
-import pygame
 from .bullet import Bullet
 
 # How fast a bullet travels, in pixels per second.
