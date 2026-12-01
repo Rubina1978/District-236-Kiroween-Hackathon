@@ -15,7 +15,7 @@ from GameScripts.UI.screens import (
     make_game_over_screen, make_victory_screen, make_pause_screen
 )
 from GameScripts.score import Score, load_best_score, save_best_score
-from settings import SCREEN_WIDTH, SCREEN_HEIGHT, FPS, BG_COLOR, GAME_TITLE, RUNNING_ON_WEB, START_X, START_Y
+from settings import SCREEN_WIDTH, SCREEN_HEIGHT, FPS, BG_COLOR, GAME_TITLE, RUNNING_ON_WEB, START_X, START_Y, SPIDER_SPREAD_DISTANCE
 import random
 import asyncio
 
@@ -596,6 +596,10 @@ async def main():
                 if not bottle_reveal.active:
                     spider.move(dt, player)
             spider.update_animation()
+
+        # Keep the spiders from chasing in one line or stacking on each other.
+        if not bottle_reveal.active:
+            camera_group.enemy_pool.spread_out(SPIDER_SPREAD_DISTANCE)
 
         # A spider bit the ant this frame: start the red flash, then clear the flag.
         if player.just_hit:

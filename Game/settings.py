@@ -154,3 +154,7 @@ CHEST_OUTER_FRACTION = 0.6
 # spider's picture already covers the ant, so it can bite even while both run.
 # Smaller = easier (spiders must get right on top of the ant).
 SPIDER_BITE_DISTANCE = 30
+
+# Spiders keep at least this far apart (pixels), so they spread out instead of
+# chasing in one line or stacking on each other. 0 = no spreading.
+SPIDER_SPREAD_DISTANCE = 40
