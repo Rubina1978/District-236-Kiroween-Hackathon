@@ -22,8 +22,12 @@ class InfoScreen:
     A line ending with ":" is drawn as a heading. An empty line is a gap.
     """
 
-    def __init__(self, title, title_color, lines, buttons, align="left", picture=None):
+    def __init__(self, title, title_color, lines, buttons, align="left", picture=None,
+                 esc_action="menu"):
         self.background = make_background()
+        # The action word Esc gives on this screen ("menu" on most screens,
+        # "resume" on the pause screen).
+        self.esc_action = esc_action
         # The last gameplay frame (darkened), shown behind Game Over / Victory.
         self.backdrop = None
 
@@ -86,7 +90,7 @@ class InfoScreen:
     def handle_event(self, event):
         """Returns an action word ("menu" or "play") or None."""
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-            return "menu"
+            return self.esc_action
         return self.buttons.handle_event(event)
 
     def draw(self, screen):
@@ -140,6 +144,17 @@ def make_game_over_screen():
     return InfoScreen(
         "GAME OVER", (210, 50, 40), lines,
         [("Try Again", "play"), ("Main Menu", "menu")], align="center",
+    )
+
+
+def make_pause_screen():
+    lines = [
+        "Are you sure you want to quit? Your progress will be lost.",
+    ]
+    return InfoScreen(
+        "LEAVE THE GAME?", (240, 190, 60), lines,
+        [("Resume", "resume"), ("Main Menu", "menu")], align="center",
+        esc_action="resume",
     )
 
 

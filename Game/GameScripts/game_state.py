@@ -13,6 +13,7 @@ class GameState(Enum):
     CREDITS = auto()
     GAME_OVER = auto()
     VICTORY = auto()
+    PAUSED = auto()
 
 
 class GameStateManager:
