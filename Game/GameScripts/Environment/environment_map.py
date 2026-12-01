@@ -1,6 +1,6 @@
 from .environment_obj import EnvrionmentObject
 from GameScripts.animator_controller import animator_interface
-from settings import CHEST_MIN_DISTANCE, START_X, START_Y
+from settings import CHEST_OUTER_FRACTION
 import random, math
 
 
@@ -20,19 +20,22 @@ def build_environment(rows=18 *4, cols=31 * 4):
 
     # for generating the alcohol bottle with co-ordinates
    
-    # Where the ant starts (the middle of the map, from settings.py).
-    start_x = START_X
-    start_y = START_Y
+    # The ant starts in the middle of the map. The chest must be in the outer
+    # part, in any direction. "Share" = how far out it is: 0 in the middle,
+    # 1 at the edge, worked out separately for the row and for the column.
+    middle_row = rows // 2
+    middle_col = cols // 2
 
     for attempt in range(1000):
         r = random.randint(3, rows - 4)
         c = random.randint(4, cols - 6)
-        x = (c - r) * (120 / 2)
-        y = (c + r) * (60 / 2)
-        ant_distance = math.hypot(x - start_x, y - start_y)
-        if ant_distance >= CHEST_MIN_DISTANCE:
+        row_share = abs(r - middle_row) / middle_row
+        col_share = abs(c - middle_col) / middle_col
+        if max(row_share, col_share) >= CHEST_OUTER_FRACTION:
             break
 
+    x = (c - r) * (120 / 2)
+    y = (c + r) * (60 / 2)
     environment_map[r][c] = generate_chest(x, y)
 
     return environment_map

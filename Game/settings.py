@@ -144,8 +144,8 @@ OUTSIDE_FOG = (8, 10, 22, 200)
 # edge) to clear (inside the map). 0 = sharp edge. Bigger = softer.
 FOG_FADE_PIXELS = 90
 
-# the smallest distance , in pixels, between the ant's start and the chest.
-# The website map is smaller, so it needs a smaller number: with 1400 about a
-# quarter of the website map can hold the chest, in every direction from the
-# start. Too big a number leaves only the far corners, which is easy to guess.
-CHEST_MIN_DISTANCE = 1400 if RUNNING_ON_WEB else 2500
+# How far out the chest must be, as a share of the way from the middle of the
+# map to its edge (0 = anywhere, 1 = only the very edge). It is measured
+# separately for rows and columns, so the chest can be in ANY direction.
+# 0.6 allows about half of the map. Bigger = further away and harder to find.
+CHEST_OUTER_FRACTION = 0.6

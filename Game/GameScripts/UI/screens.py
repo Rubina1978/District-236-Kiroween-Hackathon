@@ -7,10 +7,10 @@ from .menu_style import (
 
 TITLE_Y = 110
 PANEL_TOP = 190
-LINE_HEIGHT = 32
+LINE_HEIGHT = 30
 BUTTON_SIZE = (260, 56)
-BUTTON_GAP = 30
-BUTTON_Y = 620
+BUTTON_GAP = 50
+BUTTON_Y = 625
 
 
 class InfoScreen:
@@ -110,6 +110,7 @@ def make_help_screen():
         "WASD / Arrow Keys - Move the ant",
         "Left mouse click - Shoot toward the cursor",
         "Walk into a loot box to open it",
+        "Esc - Pause the game      M - Mute / unmute",
         "",
         "Good to know:",
         "Loot boxes can give ammo (+10), an extra life (up to 5), a score multiplier (x2, x4, x8)",

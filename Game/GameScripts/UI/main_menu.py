@@ -97,7 +97,7 @@ class MainMenu:
             "WASD / Arrow Keys - Move",
             "Left mouse click - Shoot",
             "Walk into loot boxes to open them",
-            "ESC - Pause the game",
+            "Esc - Pause      M - Mute / unmute",
         ]
         for index, line in enumerate(controls):
             self._add_text(text_font, line, TEXT_COLOR, left_x, PANEL_RECT.top + 46 + index * 28)
