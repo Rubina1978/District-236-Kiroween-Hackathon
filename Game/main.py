@@ -12,7 +12,7 @@ from GameScripts.UI.main_menu import MainMenu
 from GameScripts.EndGame.bottle_reveal import BottleReveal
 from GameScripts.UI.screens import (
     make_help_screen, make_credits_screen,
-    make_game_over_screen, make_victory_screen,
+    make_game_over_screen, make_victory_screen, make_pause_screen
 )
 from GameScripts.score import Score, load_best_score, save_best_score
 from settings import SCREEN_WIDTH, SCREEN_HEIGHT, FPS, BG_COLOR, GAME_TITLE, RUNNING_ON_WEB, START_X, START_Y
@@ -354,12 +354,14 @@ async def main():
     credits_screen = make_credits_screen()
     game_over_screen = make_game_over_screen()
     victory_screen = make_victory_screen()
+    pause_screen = make_pause_screen()
     menu_screens = {
         GameState.MAIN_MENU: main_menu,
         GameState.HELP: help_screen,
         GameState.CREDITS: credits_screen,
         GameState.GAME_OVER: game_over_screen,
         GameState.VICTORY: victory_screen,
+        GameState.PAUSED: pause_screen,
     }
 
     music_rect = music_icon.get_rect(topleft=(20, 600))
@@ -402,17 +404,24 @@ async def main():
                 draw_loading(screen)
                 (player, shooting, reward_popup, damage_flash,
                 camera_group, boundaries, boxes, whiskey_found) = start_new_game()
+                score.reset_points()
                 clock.tick()  # ignore the time spent building, so the first dt is small
                 bottle_reveal.reset()
                 state_manager.change_to(GameState.PLAYING)
                 continue
             elif action == "help":
                 state_manager.change_to(GameState.HELP)
+            elif action == "resume":
+                clock.tick()
+                state_manager.change_to(GameState.PLAYING)
+                # Back to the game straight away: skip the menu drawing below,
+                # because PLAYING is not a menu screen.
+                continue
             elif action == "credits":
                 state_manager.change_to(GameState.CREDITS)
             elif action == "menu":
                 # Coming back after a game: the ant and spider turn to each other again.
-                if state_manager.current in (GameState.GAME_OVER, GameState.VICTORY):
+                if state_manager.current in (GameState.GAME_OVER, GameState.VICTORY, GameState.PAUSED,):
                     main_menu.replay_characters()
                 state_manager.change_to(GameState.MAIN_MENU)
                 
@@ -451,6 +460,14 @@ async def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            elif (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
+                    and not bottle_reveal.active):
+                walk_channel.stop()
+                pause_screen.set_backdrop(screen)
+                state_manager.change_to(GameState.PAUSED)
+                
+                
+
             # MOUSEBUTTONDOWN fires once per click. button 1 is the left button.
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 # Check if the music icon was clicked
