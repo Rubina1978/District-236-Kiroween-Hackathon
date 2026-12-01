@@ -395,6 +395,14 @@ async def main():
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
+                elif event.type == pygame.KEYDOWN and event.key == pygame.K_m:
+                    # M = mute / unmute, also on the menus.
+                    music_muted = not music_muted
+                    if music_muted:
+                        pygame.mixer.music.pause()
+                        pygame.mixer.stop()
+                    else:
+                        pygame.mixer.music.unpause()
                 else:
                     action = menu_screens[state_manager.current].handle_event(event) or action
 
@@ -458,6 +466,14 @@ async def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_m:
+                # M = mute / unmute (same as clicking the music icon).
+                music_muted = not music_muted
+                if music_muted:
+                    pygame.mixer.music.pause()
+                    pygame.mixer.stop()
+                else:
+                    pygame.mixer.music.unpause()
             elif (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
                     and not bottle_reveal.active):
                 walk_channel.stop()

@@ -1,9 +1,9 @@
 Pygodide build log
-Started: 2026-12-01T21:35:59.281441+00:00
+Started: 2026-12-01T22:34:49.929423+00:00
 Pygodide version: 0.1.0
 Python: 3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]
 Platform: Windows-11-10.0.26300-SP0
-Working directory: C:\Users\rubes\OneDrive\Desktop\my coding projects\Kota256-Kiroween Hackathon
+Working directory: C:\Users\rubes\OneDrive\Desktop\my coding projects\Kota256-Kiroween Hackathon\Game
 Source directory: C:\Users\rubes\OneDrive\Desktop\my coding projects\Kota256-Kiroween Hackathon\Game
 Output directory: C:\Users\rubes\OneDrive\Desktop\my coding projects\Kota256-Kiroween Hackathon\Game\build
 Serve after build: False
@@ -30,4 +30,4 @@ App archive: app.zip (235 files)
 Favicon: bundled default
 
 Result: success
-Finished: 2026-12-01T21:36:00.872069+00:00
+Finished: 2026-12-01T22:34:52.076757+00:00
